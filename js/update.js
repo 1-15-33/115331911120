@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <li>Добавлен мессенджер</li>
                         <li>Добавлены песни Майкла Джексона/li>
                         <li>Скоро будет добавлена защита мессенджера</li>
+                        <li>Обновлена Политика конфедициальности и Пользовательское соглашение</li>
                     </ul>
                     <div class="agreement-actions" style="display: flex; gap: 1rem; justify-content: center;">
                         <button class="contact-btn" id="updateNow" style="padding: 0.8rem 2rem;">Обновить сейчас</button>
