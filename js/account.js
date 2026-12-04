@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
-    // 1. ГЛОБАЛЬНАЯ ЗАГРУЗКА ТЕМЫ
+    // 1. ГЛОБАЛЬНАЯ ЗАГРУЗКА ТЕМЫ И ШРИФТА
     // ==========================================
     const globalTheme = localStorage.getItem('globalTheme');
     if (globalTheme) {
@@ -8,6 +8,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (globalTheme === 'dark-blue') document.body.classList.add('theme-dark-blue');
         if (globalTheme === 'anime-dark') document.body.classList.add('theme-anime-dark');
         if (globalTheme === 'gamer') document.body.classList.add('theme-gamer');
+    }
+
+    const globalFont = localStorage.getItem('globalFont');
+    if (globalFont) {
+        document.body.classList.remove('font-oswald', 'font-rounded', 'font-playfair', 'font-bebas');
+        if (globalFont === 'oswald') document.body.classList.add('font-oswald');
+        if (globalFont === 'rounded') document.body.classList.add('font-rounded');
+        if (globalFont === 'playfair') document.body.classList.add('font-playfair');
+        if (globalFont === 'bebas') document.body.classList.add('font-bebas');
     }
 
     // ==========================================
@@ -106,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentUser) {
         if (loginBtn) loginBtn.style.display = 'none';
         if (registerBtn) registerBtn.style.display = 'none';
-        if (profileBtn) profileBtn.style.display = 'flex';
+        if (profileBtn) profileBtn.style.display = 'inline-block';
         
         const savedAvatar = localStorage.getItem('account_avatar_' + currentUser);
         if (headerAvatar && savedAvatar) headerAvatar.src = savedAvatar;
@@ -146,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!currentUser) return;
 
     // ==========================================
-    // 6. УСТАНОВКА ФОНА, АВАТАРА, ТЕМЫ И АНИМАЦИИ
+    // 6. УСТАНОВКА ФОНА, АВАТАРА, ТЕМЫ, АНИМАЦИИ И ШРИФТА
     // ==========================================
     const bgInput = document.getElementById('bgInput');
     const avatarInput = document.getElementById('avatarInput');
@@ -154,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const profileBg = document.getElementById('profileBg');
     const themeSelect = document.getElementById('themeSelect');
     const animSelect = document.getElementById('animSelect');
+    const fontSelect = document.getElementById('fontSelect');
 
     // Фон кабинета
     if (bgInput) {
@@ -212,6 +222,26 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('globalAnim', e.target.value);
             window.location.reload();
         });
+    }
+
+    // Шрифт
+    if (fontSelect) {
+        const savedFont = localStorage.getItem('globalFont') || 'default';
+        fontSelect.value = savedFont;
+        applyFont(savedFont);
+        fontSelect.addEventListener('change', (e) => {
+            const font = e.target.value;
+            localStorage.setItem('globalFont', font);
+            applyFont(font);
+        });
+    }
+
+    function applyFont(font) {
+        document.body.classList.remove('font-oswald', 'font-rounded', 'font-playfair', 'font-bebas');
+        if (font === 'oswald') document.body.classList.add('font-oswald');
+        if (font === 'rounded') document.body.classList.add('font-rounded');
+        if (font === 'playfair') document.body.classList.add('font-playfair');
+        if (font === 'bebas') document.body.classList.add('font-bebas');
     }
 
     // Аватар
