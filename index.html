@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#060913">
-    <title>1-15-33</title>
+    <title>1-15-33 | Анна Сосницкая</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Playfair+Display:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
@@ -31,7 +32,6 @@
             <button class="audio-btn" id="playBtn" aria-label="Включить музыку">▶</button>
             <span class="audio-text">Моя музыка</span>
             <audio id="bgMusic" loop preload="none">
-                <!-- ЗАМЕНИ НА СВОЙ ТРЕК -->
                 <source src="assets/music.mp3" type="audio/mpeg">
             </audio>
         </div>
@@ -48,6 +48,7 @@
         <a href="#hero" class="nav-link active">Главная</a>
         <a href="#about" class="nav-link">Обо мне</a>
         <a href="#achievements" class="nav-link">Достижения</a>
+        <a href="#playlist" class="nav-link">Плейлист</a>
         <a href="#gallery" class="nav-link">Галерея</a>
     </nav>
 
@@ -55,13 +56,13 @@
         <section id="hero" class="section">
             <div class="container">
                 <div class="hero-badge">
-                    <span class="badge-name">Анна Сосницкая</span>
-                    <span class="badge-status">III взрослый разряд</span>
+                    <span class="badge-name" id="mainName">Анна Сосницкая</span>
+                    <span class="badge-status" id="mainStatus">III взрослый разряд</span>
                 </div>
-                <h1 class="hero-title">Аня</h1>
+                <h1 class="hero-title" id="mainTitle">Аня</h1>
                 <div class="hero-quote-wrapper">
-                    <p class="hero-quote">«Я люблю гимнастику, потому что она у меня получается. Мне она нравится. Элементы. Когда уже многому научился, становится проще заниматься гимнастикой»</p>
-                    <span class="hero-quote-author">— Анна Сосницкая</span>
+                    <p class="hero-quote" id="mainQuote">«Я люблю гимнастику, потому что она у меня получается. Мне она нравится. Элементы. Когда уже многому научился, становится проще заниматься гимнастикой»</p>
+                    <span class="hero-quote-author">— <span id="mainQuoteAuthor">Анна Сосницкая</span></span>
                 </div>
                 <div class="hero-cta">
                     <a href="pages/register.html" class="cta-btn">Создать личный кабинет</a>
@@ -71,17 +72,16 @@
             </div>
         </section>
 
-        <!-- НОВЫЙ ТЕКСТ "ОБО МНЕ" (СНОВА НАПИСАН С НУЛЯ) -->
         <section id="about" class="section">
             <div class="container">
-                <h2 class="section-title">Обо мне</h2>
+                <h2 class="section-title" id="mainAboutTitle">Обо мне</h2>
                 <div class="about-box reveal">
-                    <p class="about-text">Привет! Я Аня. Мне 13, и я из Пскова. Моя жизнь — это ковёр, лента и постоянное движение. Учусь в спортивной школе «Гармония», где тренируюсь под руководством Елены Александровны Тихой. У меня уже есть III взрослый разряд, и я не собираюсь останавливаться на достигнутом.</p>
-                    <p class="about-text">Выступаю в индивидуальном многоборье и синхронных группах. Люблю чувство полёта, когда всё получается идеально — синхронно и красиво. Тренируюсь в залах на Кузнецкой и Гоголя. В жизни, кроме спорта, ценю минимализм, природу и современную хореографию.</p>
+                    <p class="about-text" id="mainAboutText1">Привет! Я Аня. Мне 13, и я из Пскова. Моя жизнь — это ковёр, лента и постоянное движение. Учусь в спортивной школе «Гармония», где тренируюсь под руководством Елены Александровны Тихой. У меня уже есть III взрослый разряд, и я не собираюсь останавливаться на достигнутом.</p>
+                    <p class="about-text" id="mainAboutText2">Выступаю в индивидуальном многоборье и синхронных группах. Люблю чувство полёта, когда всё получается идеально — синхронно и красиво. Тренируюсь в залах на Кузнецкой и Гоголя. В жизни, кроме спорта, ценю минимализм, природу и современную хореографию.</p>
                     <div class="about-stats">
-                        <div class="stat"><span class="stat-number">13</span><span class="stat-label">Лет</span></div>
-                        <div class="stat"><span class="stat-number">III</span><span class="stat-label">Взрослый разряд</span></div>
-                        <div class="stat"><span class="stat-number">Гармония</span><span class="stat-label">Школа</span></div>
+                        <div class="stat"><span class="stat-number" id="mainStatAge">13</span><span class="stat-label">Лет</span></div>
+                        <div class="stat"><span class="stat-number" id="mainStatRank">III</span><span class="stat-label">Взрослый разряд</span></div>
+                        <div class="stat"><span class="stat-number" id="mainStatSchool">Гармония</span><span class="stat-label">Школа</span></div>
                     </div>
                 </div>
             </div>
@@ -127,12 +127,39 @@
             </div>
         </section>
 
-        <!-- ГАЛЕРЕЯ С ТВОИМИ ФОТО -->
+        <section id="playlist" class="section">
+            <div class="container">
+                <h2 class="section-title">Michael's Energy</h2>
+                <p style="text-align: center; color: var(--text-dim); margin-bottom: 2rem;">Мой плейлист для тренировок и настроя</p>
+                <div class="playlist-grid" id="playlistGrid">
+                    <div class="playlist-item" data-src="assets/music/billie-jean.mp3">
+                        <button class="play-btn">▶</button>
+                        <div class="track-info"><h3>Billie Jean</h3><p>Для разминки</p></div>
+                    </div>
+                    <div class="playlist-item" data-src="assets/music/beat-it.mp3">
+                        <button class="play-btn">▶</button>
+                        <div class="track-info"><h3>Beat It</h3><p>Для резких связок</p></div>
+                    </div>
+                    <div class="playlist-item" data-src="assets/music/smooth-criminal.mp3">
+                        <button class="play-btn">▶</button>
+                        <div class="track-info"><h3>Smooth Criminal</h3><p>Для отработки баланса</p></div>
+                    </div>
+                    <div class="playlist-item" data-src="assets/music/thriller.mp3">
+                        <button class="play-btn">▶</button>
+                        <div class="track-info"><h3>Thriller</h3><p>Для эмоций</p></div>
+                    </div>
+                    <div class="playlist-item" data-src="assets/music/remember-the-time.mp3">
+                        <button class="play-btn">▶</button>
+                        <div class="track-info"><h3>Remember the Time</h3><p>Для растяжки</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="gallery" class="section">
             <div class="container">
                 <h2 class="section-title">Галерея</h2>
                 <div class="gallery-grid">
-                    <!-- Замени photo1.jpg, photo2.jpg и т.д. на свои файлы в папке assets -->
                     <img src="assets/photo1.jpg" alt="Фото 1" class="gallery-item reveal">
                     <img src="assets/photo2.jpg" alt="Фото 2" class="gallery-item reveal">
                     <img src="assets/photo3.jpg" alt="Фото 3" class="gallery-item reveal">
@@ -168,6 +195,12 @@
         </div>
     </div>
 
+    <img src="assets/glove.png" alt="Секрет" id="mjGlove" style="position: fixed; bottom: 10px; right: 10px; width: 40px; opacity: 0.05; cursor: pointer; transition: opacity 0.3s; z-index: 999;">
+    <div id="mjOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; flex-direction: column;">
+        <img src="assets/mj-silhouette.png" alt="MJ" style="width: 200px; margin-bottom: 1rem;">
+        <p style="color: #fff; font-size: 1.5rem; text-shadow: 0 0 10px #fff;">Heal the World 🌍</p>
+    </div>
+
     <script src="js/boost.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/audio.js"></script>
@@ -177,7 +210,9 @@
     <script src="js/account.js"></script>
     <script src="js/announce.js"></script>
     <script src="js/particles.js"></script>
-    <script src="js/update.js"></script>
+    <script src="js/playlist.js"></script>
+    <script src="js/easter-egg.js"></script>
+    <script src="js/editable.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js');
