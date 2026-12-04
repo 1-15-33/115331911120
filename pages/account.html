@@ -84,14 +84,88 @@
                         </div>
                     </div>
 
-                    <!-- Детали профиля -->
-                    <div class="profile-details-grid">
-                        <div class="detail-item"><span>Возраст:</span> <span id="userAge">13 лет</span></div>
-                        <div class="detail-item"><span>Дата рождения:</span> <span id="userBday">2013</span></div>
-                        <div class="detail-item"><span>Биография:</span> <span id="userBio">Художественная гимнастика, III взрослый разряд, СШ «Гармония»</span></div>
-                        <div class="detail-item"><span>Рекомендации:</span> <span id="userRecs">Нет</span></div>
-                        <div class="detail-item"><span>Резюме:</span> <span id="userResume">Нет</span></div>
-                        <div class="detail-item"><span>Контакты:</span> <span id="userContacts">Нет</span></div>
+                    <!-- РЕДАКТИРОВАНИЕ ПРОФИЛЯ -->
+                    <div class="profile-edit-section">
+                        <h3 style="color: var(--cyan); margin-bottom: 1rem;">Мой профиль</h3>
+                        <div class="edit-grid">
+                            <div class="input-group">
+                                <label>Возраст</label>
+                                <input type="text" id="inputAge" placeholder="13 лет">
+                            </div>
+                            <div class="input-group">
+                                <label>Дата рождения</label>
+                                <input type="text" id="inputBday" placeholder="2013">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Биография</label>
+                                <textarea id="inputBio" rows="2" placeholder="Художественная гимнастика..."></textarea>
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Рекомендации</label>
+                                <input type="text" id="inputRecs" placeholder="Нет">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Резюме</label>
+                                <input type="text" id="inputResume" placeholder="Нет">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Контакты</label>
+                                <input type="text" id="inputContacts" placeholder="Нет">
+                            </div>
+                        </div>
+                        <button class="cta-btn small" id="saveProfileBtn" style="margin-top: 1rem;">Сохранить профиль</button>
+                    </div>
+
+                    <!-- РЕДАКТИРОВАНИЕ ГЛАВНОЙ СТРАНИЦЫ -->
+                    <div class="profile-edit-section" style="margin-top: 2rem;">
+                        <h3 style="color: var(--cyan); margin-bottom: 1rem;">Редактировать главную</h3>
+                        <div class="edit-grid">
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Имя (в шапке)</label>
+                                <input type="text" id="inputMainName" placeholder="Анна Сосницкая">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Статус (в шапке)</label>
+                                <input type="text" id="inputMainStatus" placeholder="III взрослый разряд">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Заголовок (Аня)</label>
+                                <input type="text" id="inputMainTitle" placeholder="Аня">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Цитата</label>
+                                <textarea id="inputMainQuote" rows="2"></textarea>
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Автор цитаты</label>
+                                <input type="text" id="inputMainQuoteAuthor" placeholder="Анна Сосницкая">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Заголовок «Обо мне»</label>
+                                <input type="text" id="inputMainAboutTitle" placeholder="Обо мне">
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Текст «Обо мне» (часть 1)</label>
+                                <textarea id="inputMainAboutText1" rows="2"></textarea>
+                            </div>
+                            <div class="input-group" style="grid-column: span 2;">
+                                <label>Текст «Обо мне» (часть 2)</label>
+                                <textarea id="inputMainAboutText2" rows="2"></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Возраст (цифра)</label>
+                                <input type="text" id="inputMainStatAge" placeholder="13">
+                            </div>
+                            <div class="input-group">
+                                <label>Разряд (цифра)</label>
+                                <input type="text" id="inputMainStatRank" placeholder="III">
+                            </div>
+                            <div class="input-group">
+                                <label>Школа</label>
+                                <input type="text" id="inputMainStatSchool" placeholder="Гармония">
+                            </div>
+                        </div>
+                        <button class="cta-btn small" id="saveMainBtn" style="margin-top: 1rem;">Сохранить главную</button>
                     </div>
 
                     <!-- Создание поста -->
