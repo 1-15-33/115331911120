@@ -116,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (loginBtn) loginBtn.style.display = 'none';
         if (registerBtn) registerBtn.style.display = 'none';
         if (profileBtn) profileBtn.style.display = 'inline-block';
-        
         const savedAvatar = localStorage.getItem('account_avatar_' + currentUser);
         if (headerAvatar && savedAvatar) headerAvatar.src = savedAvatar;
     } else {
@@ -201,9 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('globalTheme') || 'default';
         themeSelect.value = savedTheme;
         applyTheme(savedTheme);
-        themeSelect.addEventListener('change', (e) => {
-            applyTheme(e.target.value);
-        });
+        themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
     }
 
     function applyTheme(theme) {
@@ -214,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (theme === 'gamer') document.body.classList.add('theme-gamer');
     }
 
-    // Анимация фона
+    // Анимация
     if (animSelect) {
         const savedAnim = localStorage.getItem('globalAnim') || 'network';
         animSelect.value = savedAnim;
@@ -261,7 +258,90 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedAvatar && userAvatar) userAvatar.src = savedAvatar;
 
     // ==========================================
-    // 7. СОЦСЕТЬ (ПОСТЫ)
+    // 7. СОХРАНЕНИЕ ПРОФИЛЯ (ВОЗРАСТ, БИО И Т.Д.)
+    // ==========================================
+    const inputAge = document.getElementById('inputAge');
+    const inputBday = document.getElementById('inputBday');
+    const inputBio = document.getElementById('inputBio');
+    const inputRecs = document.getElementById('inputRecs');
+    const inputResume = document.getElementById('inputResume');
+    const inputContacts = document.getElementById('inputContacts');
+    const saveProfileBtn = document.getElementById('saveProfileBtn');
+
+    const savedProfile = JSON.parse(localStorage.getItem('profile_' + currentUser) || '{}');
+    if (inputAge) inputAge.value = savedProfile.age || '';
+    if (inputBday) inputBday.value = savedProfile.bday || '';
+    if (inputBio) inputBio.value = savedProfile.bio || '';
+    if (inputRecs) inputRecs.value = savedProfile.recs || '';
+    if (inputResume) inputResume.value = savedProfile.resume || '';
+    if (inputContacts) inputContacts.value = savedProfile.contacts || '';
+
+    if (saveProfileBtn) {
+        saveProfileBtn.addEventListener('click', () => {
+            const profile = {
+                age: inputAge?.value || '',
+                bday: inputBday?.value || '',
+                bio: inputBio?.value || '',
+                recs: inputRecs?.value || '',
+                resume: inputResume?.value || '',
+                contacts: inputContacts?.value || ''
+            };
+            localStorage.setItem('profile_' + currentUser, JSON.stringify(profile));
+            alert('Профиль сохранён!');
+        });
+    }
+
+    // ==========================================
+    // 8. РЕДАКТИРОВАНИЕ ГЛАВНОЙ СТРАНИЦЫ
+    // ==========================================
+    const inputMainName = document.getElementById('inputMainName');
+    const inputMainStatus = document.getElementById('inputMainStatus');
+    const inputMainTitle = document.getElementById('inputMainTitle');
+    const inputMainQuote = document.getElementById('inputMainQuote');
+    const inputMainQuoteAuthor = document.getElementById('inputMainQuoteAuthor');
+    const inputMainAboutTitle = document.getElementById('inputMainAboutTitle');
+    const inputMainAboutText1 = document.getElementById('inputMainAboutText1');
+    const inputMainAboutText2 = document.getElementById('inputMainAboutText2');
+    const inputMainStatAge = document.getElementById('inputMainStatAge');
+    const inputMainStatRank = document.getElementById('inputMainStatRank');
+    const inputMainStatSchool = document.getElementById('inputMainStatSchool');
+    const saveMainBtn = document.getElementById('saveMainBtn');
+
+    const savedMain = JSON.parse(localStorage.getItem('mainContent') || '{}');
+    if (inputMainName) inputMainName.value = savedMain.name || '';
+    if (inputMainStatus) inputMainStatus.value = savedMain.status || '';
+    if (inputMainTitle) inputMainTitle.value = savedMain.title || '';
+    if (inputMainQuote) inputMainQuote.value = savedMain.quote || '';
+    if (inputMainQuoteAuthor) inputMainQuoteAuthor.value = savedMain.quoteAuthor || '';
+    if (inputMainAboutTitle) inputMainAboutTitle.value = savedMain.aboutTitle || '';
+    if (inputMainAboutText1) inputMainAboutText1.value = savedMain.aboutText1 || '';
+    if (inputMainAboutText2) inputMainAboutText2.value = savedMain.aboutText2 || '';
+    if (inputMainStatAge) inputMainStatAge.value = savedMain.statAge || '';
+    if (inputMainStatRank) inputMainStatRank.value = savedMain.statRank || '';
+    if (inputMainStatSchool) inputMainStatSchool.value = savedMain.statSchool || '';
+
+    if (saveMainBtn) {
+        saveMainBtn.addEventListener('click', () => {
+            const main = {
+                name: inputMainName?.value || '',
+                status: inputMainStatus?.value || '',
+                title: inputMainTitle?.value || '',
+                quote: inputMainQuote?.value || '',
+                quoteAuthor: inputMainQuoteAuthor?.value || '',
+                aboutTitle: inputMainAboutTitle?.value || '',
+                aboutText1: inputMainAboutText1?.value || '',
+                aboutText2: inputMainAboutText2?.value || '',
+                statAge: inputMainStatAge?.value || '',
+                statRank: inputMainStatRank?.value || '',
+                statSchool: inputMainStatSchool?.value || ''
+            };
+            localStorage.setItem('mainContent', JSON.stringify(main));
+            alert('Главная страница обновлена!');
+        });
+    }
+
+    // ==========================================
+    // 9. СОЦСЕТЬ (ПОСТЫ)
     // ==========================================
     const publishBtn = document.getElementById('publishBtn');
     const postText = document.getElementById('postText');
