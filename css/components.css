@@ -658,3 +658,11 @@ body.mj-mode .nav, body.mj-mode .header, body.mj-mode .footer {
     background: rgba(255, 0, 204, 0.2);
     border-color: #ff00cc;
 }
+#maintenanceModal .agreement-content {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 50px rgba(34, 211, 238, 0.2);
+}
+#maintenanceModal h2 {
+    font-size: 1.5rem;
+}
